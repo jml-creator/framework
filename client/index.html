@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>도시설계 레이아웃 툴</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+  <link rel="stylesheet" href="src/style/app.css" />
+</head>
+<body>
+  <div id="toolbar">
+    <div class="tool-group">
+      <button id="btn-road-arterial" class="tool-btn active" data-tool="road" data-road-class="arterial">
+        <span class="icon">⬛</span>
+        <span class="label">간선도로</span>
+        <span class="sub">22m</span>
+      </button>
+      <button id="btn-road-collector" class="tool-btn" data-tool="road" data-road-class="collector">
+        <span class="icon">⬜</span>
+        <span class="label">집산도로</span>
+        <span class="sub">14m</span>
+      </button>
+      <button id="btn-road-local" class="tool-btn" data-tool="road" data-road-class="local">
+        <span class="icon">▭</span>
+        <span class="label">국지도로</span>
+        <span class="sub">8m</span>
+      </button>
+      <button id="btn-park" class="tool-btn" data-tool="park">
+        <span class="icon">🌳</span>
+        <span class="label">공원</span>
+      </button>
+    </div>
+    <div class="tool-group right">
+      <button id="btn-undo" class="tool-btn secondary">↩ 실행취소</button>
+      <button id="btn-clear" class="tool-btn secondary danger">🗑 전체삭제</button>
+      <button id="btn-process" class="tool-btn primary">⚙ 처리</button>
+      <button id="btn-export" class="tool-btn primary">📤 내보내기</button>
+    </div>
+  </div>
+
+  <div id="map"></div>
+
+  <div id="status-bar">
+    <span id="status-text">도구를 선택하고 지도 위에 그려주세요</span>
+    <span id="feature-count">도로: 0  공원: 0  블록: 0</span>
+  </div>
+
+  <div id="attribute-panel" class="hidden">
+    <h3 id="panel-title">속성</h3>
+    <div id="panel-content"></div>
+    <button id="panel-close">닫기</button>
+  </div>
+
+  <div id="processing-overlay" class="hidden">
+    <div class="spinner"></div>
+    <p>처리 중...</p>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
